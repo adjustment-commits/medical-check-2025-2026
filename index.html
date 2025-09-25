@@ -145,8 +145,8 @@
   <script>
     function setJudge(test, value) {
       const cell = document.getElementById(test + "_judge");
-      if(value === "ok") { cell.textContent = "合格 ✅"; cell.className = "ok judge-box"; }
-      else { cell.textContent = "不合格 ❌"; cell.className = "ng judge-box"; }
+      if(value === "ok") { cell.textContent = "良好 ✅"; cell.className = "ok judge-box"; }
+      else { cell.textContent = "要アプローチ ⚠️"; cell.className = "ng judge-box"; }
     }
 
     function checkSecondGate(test) {
@@ -156,7 +156,7 @@
         const tct  = parseFloat(document.getElementById('tct').value);
         const cell = document.getElementById('chair_second');
         if(!isNaN(rsic) && !isNaN(pp) && !isNaN(tct)) {
-          cell.textContent = (rsic >= 2.3 && pp >= 28 && tct <= 0.45) ? "合格 ✅" : "不合格 ❌";
+          cell.textContent = (rsic >= 2.3 && pp >= 28 && tct <= 0.45) ? "良好 ✅" : "要アプローチ ⚠️";
           cell.className = (rsic >= 2.3 && pp >= 28 && tct <= 0.45) ? "ok judge-box" : "ng judge-box";
         } else cell.textContent = "";
       }
@@ -165,7 +165,7 @@
         const rfd = parseFloat(document.getElementById('rfd').value);
         const cell = document.getElementById('wallpush_second');
         if(!isNaN(pf) && !isNaN(rfd)) {
-          cell.textContent = (pf >= 0.35 && rfd > 0) ? "合格 ✅" : "不合格 ❌";
+          cell.textContent = (pf >= 0.35 && rfd > 0) ? "良好 ✅" : "要アプローチ ⚠️";
           cell.className = (pf >= 0.35 && rfd > 0) ? "ok judge-box" : "ng judge-box";
         } else cell.textContent = "";
       }
@@ -173,7 +173,7 @@
         const pc = parseFloat(document.getElementById('pc').value);
         const cell = document.getElementById('rotation_second');
         if(!isNaN(pc)) {
-          cell.textContent = (pc > 0) ? "合格 ✅" : "不合格 ❌";
+          cell.textContent = (pc > 0) ? "良好 ✅" : "要アプローチ ⚠️";
           cell.className = (pc > 0) ? "ok judge-box" : "ng judge-box";
         } else cell.textContent = "";
       }
