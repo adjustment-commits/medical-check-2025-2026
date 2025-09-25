@@ -5,70 +5,140 @@
   <title>メディカルチェック</title>
   <style>
     body { font-family: sans-serif; margin: 20px; }
-    .ok { color: green; font-weight: bold; }
-    .ng { color: orange; font-weight: bold; }
-    button { margin: 4px; padding: 6px 12px; }
-    pre { background: #f9f9f9; padding: 10px; border-radius: 6px; }
+    h1, h2 { margin-top: 30px; color: #004080; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+    th, td { border: 1px solid #ccc; padding: 12px; text-align: center; vertical-align: middle; }
+    th { background: #e6f0ff; font-size: 16px; }
+    tr { height: 60px; }
+    .ok { background: #e6ffe6; color: #008000; font-weight: bold; }
+    .ng { background: #fff2e6; color: #cc5200; font-weight: bold; }
+    button { margin: 2px; padding: 6px 12px; }
+    input { width: 80px; padding: 4px; }
+    #summary ul { list-style-type: none; padding-left: 0; }
+    #summary li.ok { background: #e6ffe6; color: #008000; margin: 6px 0; padding: 6px; border-radius: 4px; }
+    #summary li.ng { background: #fff2e6; color: #cc5200; margin: 6px 0; padding: 6px; border-radius: 4px; }
+    #summary li.title { font-weight: bold; margin-top: 15px; color: #333; }
     #infoModal { display:none; position:fixed; top:20%; left:20%; background:white;
-                 border:1px solid #ccc; padding:20px; width:60%; z-index:1000; }
+                 border:2px solid #0077cc; padding:20px; width:60%; z-index:1000;
+                 box-shadow:0 4px 12px rgba(0,0,0,0.2); border-radius:10px; }
+    #infoModal h3 { margin-top:0; color:#0077cc; }
   </style>
 </head>
 <body>
   <h1>メディカルチェック</h1>
 
-  <h2>◆ 第一ゲート</h2>
-  <div>
-    足底3点支持：
-    <button onclick="setJudge('foot', true)">良好✅</button>
-    <button onclick="setJudge('foot', false)">要アプローチ⚠️</button>
-    <span id="foot_judge">未判定</span>
-    <button onclick="showInfo('foot')">ℹ️</button>
-  </div>
+  <h2>◆ 第1ゲート（基礎機能チェック）</h2>
+  <table>
+    <tr><th>項目名</th><th>判定</th><th>結果</th><th>ℹ️</th></tr>
+    <tr>
+      <td>足底3点支持</td>
+      <td>
+        <button onclick="setJudge('foot', true)">良好✅</button>
+        <button onclick="setJudge('foot', false)">要アプローチ⚠️</button>
+      </td>
+      <td><span id="foot_judge">未判定</span></td>
+      <td><button onclick="showInfo('foot')">ℹ️</button></td>
+    </tr>
+    <tr>
+      <td>椅子座位片脚エクステンション</td>
+      <td>
+        <button onclick="setJudge('legext', true)">良好✅</button>
+        <button onclick="setJudge('legext', false)">要アプローチ⚠️</button>
+      </td>
+      <td><span id="legext_judge">未判定</span></td>
+      <td><button onclick="showInfo('legext')">ℹ️</button></td>
+    </tr>
+    <tr>
+      <td>椅子タッチ・リバウンド</td>
+      <td>
+        <button onclick="setJudge('chair', true)">良好✅</button>
+        <button onclick="setJudge('chair', false)">要アプローチ⚠️</button>
+      </td>
+      <td><span id="chair_judge">未判定</span></td>
+      <td><button onclick="showInfo('chair')">ℹ️</button></td>
+    </tr>
+    <tr>
+      <td>股関節分離</td>
+      <td>
+        <button onclick="setJudge('hip', true)">良好✅</button>
+        <button onclick="setJudge('hip', false)">要アプローチ⚠️</button>
+      </td>
+      <td><span id="hip_judge">未判定</span></td>
+      <td><button onclick="showInfo('hip')">ℹ️</button></td>
+    </tr>
+    <tr>
+      <td>胸郭分離</td>
+      <td>
+        <button onclick="setJudge('thorax', true)">良好✅</button>
+        <button onclick="setJudge('thorax', false)">要アプローチ⚠️</button>
+      </td>
+      <td><span id="thorax_judge">未判定</span></td>
+      <td><button onclick="showInfo('thorax')">ℹ️</button></td>
+    </tr>
+    <tr>
+      <td>肩甲帯安定性</td>
+      <td>
+        <button onclick="setJudge('scapula', true)">良好✅</button>
+        <button onclick="setJudge('scapula', false)">要アプローチ⚠️</button>
+      </td>
+      <td><span id="scapula_judge">未判定</span></td>
+      <td><button onclick="showInfo('scapula')">ℹ️</button></td>
+    </tr>
+  </table>
 
-  <div>
-    椅子座位片脚エクステンション：
-    <button onclick="setJudge('legext', true)">良好✅</button>
-    <button onclick="setJudge('legext', false)">要アプローチ⚠️</button>
-    <span id="legext_judge">未判定</span>
-    <button onclick="showInfo('legext')">ℹ️</button>
-  </div>
-
-  <div>
-    椅子タッチ・リバウンド：
-    <button onclick="setJudge('chair', true)">良好✅</button>
-    <button onclick="setJudge('chair', false)">要アプローチ⚠️</button>
-    <span id="chair_judge">未判定</span>
-    <button onclick="showInfo('chair')">ℹ️</button>
-  </div>
-
-  <h2>◆ 第二ゲート</h2>
-  <div>
-    RSIテスト：
-    <button onclick="setJudge('rsi', true)">良好✅</button>
-    <button onclick="setJudge('rsi', false)">要アプローチ⚠️</button>
-    <span id="rsi_judge">未判定</span>
-    <button onclick="showInfo('rsi')">ℹ️</button>
-  </div>
-
-  <div>
-    RFDテスト：
-    <button onclick="setJudge('rfd', true)">良好✅</button>
-    <button onclick="setJudge('rfd', false)">要アプローチ⚠️</button>
-    <span id="rfd_judge">未判定</span>
-    <button onclick="showInfo('rfd')">ℹ️</button>
-  </div>
-
-  <div>
-    壁プッシュテスト：
-    <button onclick="setJudge('wallpush', true)">良好✅</button>
-    <button onclick="setJudge('wallpush', false)">要アプローチ⚠️</button>
-    <span id="wallpush_judge">未判定</span>
-    <button onclick="showInfo('wallpush')">ℹ️</button>
-  </div>
+  <h2>◆ 第2ゲート（パフォーマンステスト）</h2>
+  <table>
+    <tr><th>項目名</th><th>入力/判定</th><th>結果</th><th>ℹ️</th></tr>
+    <tr>
+      <td>CMJ（ジャンプ高）</td>
+      <td>
+        <input type="number" id="cmj_value" step="0.1">
+        <button onclick="judgeCMJ()">判定</button>
+      </td>
+      <td><span id="cmj_judge">未判定</span></td>
+      <td><button onclick="showInfo('cmj')">ℹ️</button></td>
+    </tr>
+    <tr>
+      <td>RSI</td>
+      <td>
+        <input type="number" id="rsi_value" step="0.1">
+        <button onclick="judgeRSI()">判定</button>
+      </td>
+      <td><span id="rsi_judge">未判定</span></td>
+      <td><button onclick="showInfo('rsi')">ℹ️</button></td>
+    </tr>
+    <tr>
+      <td>SJ（スクワットジャンプ）</td>
+      <td>
+        <input type="number" id="sj_value" step="0.1">
+        <button onclick="judgeSJ()">判定</button>
+      </td>
+      <td><span id="sj_judge">未判定</span></td>
+      <td><button onclick="showInfo('sj')">ℹ️</button></td>
+    </tr>
+    <tr>
+      <td>ベンチプレス速度</td>
+      <td>
+        <input type="number" id="bp_value" step="0.01">
+        <button onclick="judgeBP()">判定</button>
+      </td>
+      <td><span id="bp_judge">未判定</span></td>
+      <td><button onclick="showInfo('bp')">ℹ️</button></td>
+    </tr>
+    <tr>
+      <td>IMTP（RFD近似, 条件つき）</td>
+      <td>
+        <input type="number" id="imtp_value" step="0.1">
+        <button onclick="judgeIMTP()">判定</button>
+      </td>
+      <td><span id="imtp_judge">未判定</span></td>
+      <td><button onclick="showInfo('imtp')">ℹ️</button></td>
+    </tr>
+  </table>
 
   <h2>◆ 総括と推奨ドリル</h2>
   <button onclick="showSummary()">総括を見る</button>
-  <pre id="summary"></pre>
+  <div id="summary"></div>
 
   <!-- モーダル -->
   <div id="infoModal">
@@ -78,87 +148,90 @@
   </div>
 
   <script>
-    // 判定を設定
     function setJudge(test, good) {
       const el = document.getElementById(test + "_judge");
-      if (good) {
-        el.textContent = "良好✅";
-        el.className = "ok";
-      } else {
-        el.textContent = "要アプローチ⚠️";
-        el.className = "ng";
-      }
+      if (good) { el.textContent = "良好✅"; el.className = "ok"; }
+      else { el.textContent = "要アプローチ⚠️"; el.className = "ng"; }
     }
 
-    // 各項目の説明
+    // 数値判定系
+    function judgeCMJ() {
+      const val = parseFloat(document.getElementById("cmj_value").value);
+      if (!isNaN(val) && val >= 40) setJudge("cmj", true);
+      else setJudge("cmj", false);
+    }
+    function judgeRSI() {
+      const val = parseFloat(document.getElementById("rsi_value").value);
+      if (!isNaN(val) && val >= 2.5) setJudge("rsi", true);
+      else setJudge("rsi", false);
+    }
+    function judgeSJ() {
+      const val = parseFloat(document.getElementById("sj_value").value);
+      if (!isNaN(val) && val >= 35) setJudge("sj", true);
+      else setJudge("sj", false);
+    }
+    function judgeBP() {
+      const val = parseFloat(document.getElementById("bp_value").value);
+      if (!isNaN(val) && val >= 0.8) setJudge("bp", true); // 0.8m/s目安
+      else setJudge("bp", false);
+    }
+    function judgeIMTP() {
+      const val = parseFloat(document.getElementById("imtp_value").value);
+      if (!isNaN(val) && val >= 5.0) setJudge("imtp", true);
+      else setJudge("imtp", false);
+    }
+
+    // モーダル説明
     function showInfo(type) {
-      const modal = document.getElementById("infoModal");
-      const title = document.getElementById("infoTitle");
-      const text = document.getElementById("infoText");
-
-      if (type === "foot") {
-        title.textContent = "足底3点支持";
-        text.textContent = "母指球・小指球・踵で安定して立てるかを確認。地面反力を正しく受けられるかの基礎。";
-      }
-      if (type === "legext") {
-        title.textContent = "椅子座位片脚エクステンション";
-        text.textContent = "股関節の分離（骨盤と大腿の協調）ができているかを確認。代償動作が出やすい。";
-      }
-      if (type === "chair") {
-        title.textContent = "椅子タッチ・リバウンド";
-        text.textContent = "骨盤主導で立ち座りできるか、スクワット動作の基礎を評価。切り返しの速さも確認。";
-      }
-      if (type === "rsi") {
-        title.textContent = "RSI（Reactive Strength Index）";
-        text.textContent = "意味：地面反力に対する反応速度を示す指標。\n野球では走塁の一歩目、投球・打撃の切り返しに直結。";
-      }
-      if (type === "rfd") {
-        title.textContent = "RFD（Rate of Force Development）";
-        text.textContent = "意味：力を立ち上げる速さを示す指標。\n野球ではリリース瞬間やスイングインパクトの加速に直結。";
-      }
-      if (type === "wallpush") {
-        title.textContent = "壁プッシュテスト";
-        text.textContent = "胸郭と肩甲帯の安定性を確認。体幹から上肢への力伝達が適切かを見る。";
-      }
-
-      modal.style.display = "block";
+      const info = {
+        foot: ["足底3点支持", "母指球・小指球・踵で安定して立てるか。地面反力を正しく受けられるかを確認。"],
+        legext: ["椅子座位片脚エクステンション", "股関節と骨盤の分離ができているかを確認。"],
+        chair: ["椅子タッチ・リバウンド", "骨盤主導で立ち座りできるか。スクワット動作の基礎。"],
+        hip: ["股関節分離", "片脚支持で股関節だけを動かせるか。柔軟性不足か学習不足かを確認。"],
+        thorax: ["胸郭分離", "胸郭だけを回旋できるか。腰椎や肩甲帯の代償を排除。"],
+        scapula: ["肩甲帯安定性", "体幹や股関節が崩れず肩甲帯を安定できるか。"],
+        cmj: ["CMJ", "ジャンプ高で下肢爆発力を評価。40cm以上を目安に良好。"],
+        rsi: ["RSI", "RSI=跳躍高÷接地時間。2.5以上で良好。反応スピードの指標。"],
+        sj: ["SJ", "反動なしジャンプ。35cm以上で良好。純粋な出力速度。"],
+        bp: ["ベンチプレス速度", "軽負荷でバー速度0.8m/s以上を目安に良好。上肢の爆発性出力。"],
+        imtp: ["IMTP", "アイソメトリック・プル。条件が揃えば実施。RFD近似。"]
+      };
+      document.getElementById("infoTitle").textContent = info[type][0];
+      document.getElementById("infoText").textContent = info[type][1];
+      document.getElementById("infoModal").style.display = "block";
     }
     function closeInfo() {
       document.getElementById("infoModal").style.display = "none";
     }
 
-    // 総括と推奨ドリル
+    // 総括
     function showSummary() {
-      let summary = "◆ 総括\n";
-      let drills = [];
-
+      let summaryHTML = "<ul><li class='title'>◆ 総括</li>";
       const checks = [
-        { id: "foot", label: "足底", drill: "足底アーチ強化ドリル, 片脚バランス保持" },
-        { id: "legext", label: "股関節", drill: "ヒップフレックス強化, 股関節分離ドリル" },
-        { id: "chair", label: "スクワット動作", drill: "スクワット改善ドリル" },
-        { id: "rsi", label: "RSI", drill: "プライオ系ジャンプ（CMJ, RSI）" },
-        { id: "rfd", label: "RFD", drill: "バンドプッシュ, 爆発的プレス" },
-        { id: "wallpush", label: "上肢安定性", drill: "胸郭プッシュ練習, 呼吸法, メディシンボールスロー" }
+        {id:"foot",label:"足底3点支持",risk:"地面反力を受けられず下肢や腰に負担リスク",drill:"足底アーチ強化, 片脚バランス"},
+        {id:"legext",label:"椅子座位片脚エクステンション",risk:"股関節と骨盤の協調不足で代償発生リスク",drill:"股関節分離ドリル, ヒップフレックス強化"},
+        {id:"chair",label:"椅子タッチ・リバウンド",risk:"骨盤主導ができず腰・膝に負担リスク",drill:"スクワット改善ドリル"},
+        {id:"hip",label:"股関節分離",risk:"柔軟性不足か学習不足。投球・打撃で下半身が生きない",drill:"壁ヒップタッチ, 股関節モビリティ"},
+        {id:"thorax",label:"胸郭分離",risk:"胸郭回旋不足で腰や肩に代償リスク",drill:"スレッドザニードル, 胸郭モビリティ"},
+        {id:"scapula",label:"肩甲帯安定性",risk:"肩甲骨が安定せず肩障害リスク",drill:"肩甲骨プッシュアップ, 体幹連動"},
+        {id:"cmj",label:"CMJ",risk:"下肢の爆発力不足",drill:"ジャンプ系プライオドリル"},
+        {id:"rsi",label:"RSI",risk:"切り返し反応が遅くスタート動作に影響",drill:"リバウンドジャンプ, 俊敏性ドリル"},
+        {id:"sj",label:"SJ",risk:"純粋な力発揮が遅い",drill:"スクワットジャンプ強化"},
+        {id:"bp",label:"ベンチプレス速度",risk:"上肢の加速性不足で投打に影響",drill:"スピードベンチ, MBスロー"},
+        {id:"imtp",label:"IMTP",risk:"力立ち上げが遅く全身出力に影響",drill:"アイソメトリックトレーニング"}
       ];
 
       checks.forEach(item => {
         const val = document.getElementById(item.id + "_judge").textContent;
         if (val.includes("要アプローチ")) {
-          summary += `- ${item.label}：要アプローチ⚠️\n`;
-          drills.push(item.drill);
+          summaryHTML += `<li class="ng">- ${item.label}：要アプローチ⚠️ → ${item.risk}<br> 推奨ドリル：${item.drill}</li>`;
         } else if (val.includes("良好")) {
-          summary += `- ${item.label}：良好✅\n`;
+          summaryHTML += `<li class="ok">- ${item.label}：良好✅</li>`;
         }
       });
 
-      summary += "\n◆ 推奨ドリル\n";
-      if (drills.length > 0) {
-        summary += "- " + drills.join("\n- ");
-      } else {
-        summary += "特に追加ドリルは不要。基礎は安定。";
-
-      }
-      document.getElementById("summary").textContent = summary;
+      summaryHTML += "</ul>";
+      document.getElementById("summary").innerHTML = summaryHTML;
     }
   </script>
 </body>
