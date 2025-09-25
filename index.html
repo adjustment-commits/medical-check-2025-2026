@@ -58,7 +58,7 @@
       <td><button onclick="showInfo('chair')">ℹ️</button></td>
     </tr>
     <tr>
-      <td>股関節分離</td>
+      <td>シングルレッグヒップヒンジ</td>
       <td>
         <button onclick="setJudge('hip', true)">良好✅</button>
         <button onclick="setJudge('hip', false)">要アプローチ⚠️</button>
@@ -67,7 +67,7 @@
       <td><button onclick="showInfo('hip')">ℹ️</button></td>
     </tr>
     <tr>
-      <td>胸郭分離</td>
+      <td>椅子座位クロスローテーション</td>
       <td>
         <button onclick="setJudge('thorax', true)">良好✅</button>
         <button onclick="setJudge('thorax', false)">要アプローチ⚠️</button>
@@ -76,7 +76,7 @@
       <td><button onclick="showInfo('thorax')">ℹ️</button></td>
     </tr>
     <tr>
-      <td>肩甲帯安定性</td>
+      <td>四つん這いショルダータップ</td>
       <td>
         <button onclick="setJudge('scapula', true)">良好✅</button>
         <button onclick="setJudge('scapula', false)">要アプローチ⚠️</button>
@@ -157,7 +157,7 @@
     // 数値判定系
     function judgeCMJ() {
       const val = parseFloat(document.getElementById("cmj_value").value);
-      if (!isNaN(val) && val >= 40) setJudge("cmj", true);
+      if (!isNaN(val) && val >= 55) setJudge("cmj", true);
       else setJudge("cmj", false);
     }
     function judgeRSI() {
@@ -167,12 +167,12 @@
     }
     function judgeSJ() {
       const val = parseFloat(document.getElementById("sj_value").value);
-      if (!isNaN(val) && val >= 35) setJudge("sj", true);
+      if (!isNaN(val) && val >= 45) setJudge("sj", true);
       else setJudge("sj", false);
     }
     function judgeBP() {
       const val = parseFloat(document.getElementById("bp_value").value);
-      if (!isNaN(val) && val >= 0.8) setJudge("bp", true); // 0.8m/s目安
+      if (!isNaN(val) && val >= 0.85) setJudge("bp", true); // 0.8m/s目安
       else setJudge("bp", false);
     }
     function judgeIMTP() {
@@ -208,7 +208,7 @@
     function showSummary() {
       let summaryHTML = "<ul><li class='title'>◆ 総括</li>";
       const checks = [
-        {id:"foot",label:"足底3点支持",risk:"「地面反力を受けられず下肢や腰に負担リスク。例えば投手なら踏み込みで力が逃げて球速やコントロールに影響する可能性がある。野手ならスタートダッシュや送球で下半身が安定せず動き出しが遅れる可能性がある。",drill:"足底アーチ強化, 片脚バランス"},
+       {id:"foot",label:"足底3点支持",risk:"「地面反力を受けられず下肢や腰に負担リスク。例えば投手なら踏み込みで力が逃げて球速やコントロールに影響する可能性がある。野手ならスタートダッシュや送球で下半身が安定せず動き出しが遅れる可能性がある。",drill:"足底アーチ強化, 片脚バランス"},
         {id:"legext",label:"椅子座位片脚エクステンション",risk:"股関節と骨盤の協調不足で代償発生リスク。例えば投手なら片脚支持が不安定になり軸足が流れる可能性がある。野手なら踏み込みが浅くなり打撃や守備の体勢が崩れる可能性がある。",drill:"股関節分離ドリル, ヒップフレックス強化"},
         {id:"chair",label:"椅子タッチ・リバウンド",risk:"骨盤主導ができず腰や膝に負担リスク。例えば投手なら投球の下半身リズムが乱れる可能性がある。野手なら守備の切り返しやスイング始動が重くなる可能性がある。",drill:"スクワット改善ドリル"},
         {id:"hip",label:"股関節分離",risk:"柔軟性不足か学習不足。例えば投手なら踏み出し脚が流れてリリースが安定しない可能性がある。野手なら骨盤が先に開いて打撃のパワーが逃げる可能性がある。",drill:"壁ヒップタッチ, 股関節モビリティ"},
@@ -219,7 +219,7 @@
         {id:"sj",label:"SJ",risk:"「純粋な力発揮が遅い。例えば投手なら投球の立ち上がりが鈍くボールに力が伝わらない可能性がある。野手ならインパクトが弱く、長打が減る可能性がある。",drill:"スクワットジャンプ強化"},
         {id:"bp",label:"ベンチプレス速度",risk:"上肢の加速性不足で投打に影響。例えば投手ならボールの伸びやキレが落ちる可能性がある。野手なら打球の初速が上がらず送球にも力強さが欠ける可能性がある。",drill:"スピードベンチ, MBスロー"},
         {id:"imtp",label:"IMTP",risk:"「力立ち上げが遅く全身出力に影響。例えば投手ならリリースまでに力が乗らず球速が出にくい可能性がある。野手なら守備の初動やスタートダッシュが遅れる可能性がある。",drill:"アイソメトリックトレーニング"}
-      ];
+      ];   
 
       checks.forEach(item => {
         const val = document.getElementById(item.id + "_judge").textContent;
